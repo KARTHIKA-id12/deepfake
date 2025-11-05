@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Spam URL Identifier</h2>
+	<form method="post" class="panel">
+		<textarea name="text" rows="4" placeholder="Paste text containing links (http/https)">{{ text or '' }}</textarea>
+		<button type="submit">Analyze</button>
+	</form>
+	{% if results %}
+		<ul class="list">
+			{% for r in results %}
+			<li>
+				<strong>{{ r.icon }} {{ r.verdict }}</strong>
+				<div class="muted">{{ r.url }}</div>
+				<div class="chip">score: {{ r.score }}</div>
+			</li>
+			{% endfor %}
+		</ul>
+	{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Guide</h2>
+	<p class="muted">Quick how‑to for each tool.</p>
+	<div class="flashcards">
+		<div class="flashcard">
+			<h3>Deepfake Detector</h3>
+			<p>Upload a face image. The model predicts <em>Real</em> or <em>Fake</em>.</p>
+			<small>Best with clear, frontal faces.</small>
+		</div>
+		<div class="flashcard">
+			<h3>Phishing Text</h3>
+			<p>Paste message text. We count risky words like “urgent”, “win”, “verify”.</p>
+			<small>Color shows risk: green/yellow/red.</small>
+		</div>
+		<div class="flashcard">
+			<h3>Spam URL</h3>
+			<p>Paste any text with links. We analyze domains, length, numbers, and keywords.</p>
+			<small>Verdict: Likely Safe / Suspicious / High‑Risk.</small>
+		</div>
+		<div class="flashcard">
+			<h3>Fake News Flags</h3>
+			<p>Paste content. We highlight clickbait/emotional trigger phrases.</p>
+			<small>Use with judgement; it’s a heuristic.</small>
+		</div>
+		<div class="flashcard">
+			<h3>Image Metadata</h3>
+			<p>Upload an image. We read EXIF (camera, date, GPS). Missing data may be suspicious.</p>
+			<small>Some platforms strip EXIF; absence isn’t proof.</small>
+		</div>
+		<div class="flashcard">
+			<h3>Toxicity</h3>
+			<p>Paste a comment. We flag toxic terms and rate severity.</p>
+			<small>Great for quick moderation checks.</small>
+		</div>
+	</div>
+{% endblock %}

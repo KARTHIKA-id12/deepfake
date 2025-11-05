@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Deepfake Face Detection</h2>
+	<form method="post" enctype="multipart/form-data" class="panel">
+		<div class="tabs">
+			<label><input type="radio" name="kind" value="image" checked> Image</label>
+			<label><input type="radio" name="kind" value="video"> Video (≤ 60s, 1 fps sampling)</label>
+		</div>
+		<div id="imagePane">
+			<input id="file" type="file" name="file" accept="image/*" />
+			<div id="preview" class="preview hidden">
+				<img id="previewImg" alt="preview" />
+			</div>
+		</div>
+		<div id="videoPane" class="hidden">
+			<input id="video" type="file" name="video" accept="video/*" />
+			<small class="muted">We sample 1 frame/second up to 60s and aggregate the model’s predictions.</small>
+		</div>
+		<button type="submit">Analyze</button>
+	</form>
+	{% if error %}
+		<div class="badge red">{{ error }}</div>
+	{% endif %}
+	{% if result %}
+		<div class="result">
+			<span class="badge {% if result=='Real' %}green{% else %}red{% endif %}">{{ result }}</span>
+			{% if details %}<span class="muted">{{ details }}</span>{% endif %}
+		</div>
+	{% endif %}
+	<script>
+		const kindRadios = Array.from(document.querySelectorAll('input[name="kind"]'));
+		const imagePane = document.getElementById('imagePane');
+		const videoPane = document.getElementById('videoPane');
+		kindRadios.forEach(r => r.addEventListener('change', () => {
+			if (document.querySelector('input[name="kind"]:checked').value === 'image') {
+				imagePane.classList.remove('hidden');
+				videoPane.classList.add('hidden');
+			} else {
+				imagePane.classList.add('hidden');
+				videoPane.classList.remove('hidden');
+			}
+		}));
+		const input = document.getElementById('file');
+		const preview = document.getElementById('preview');
+		const img = document.getElementById('previewImg');
+		input.addEventListener('change', () => {
+			const f = input.files && input.files[0];
+			if (!f) { preview.classList.add('hidden'); return; }
+			const url = URL.createObjectURL(f);
+			img.src = url;
+			preview.classList.remove('hidden');
+		});
+	</script>
+{% endblock %}

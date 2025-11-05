@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Fake News / Manipulation Flags</h2>
+	<form method="post" class="panel">
+		<textarea name="text" rows="6" placeholder="Paste content to check">{{ text or '' }}</textarea>
+		<button type="submit">Check</button>
+	</form>
+	{% if level %}
+		<div class="result">
+			<span class="badge blue">{{ level }}</span>
+			<span class="muted">hits: {{ hits }}</span>
+			{% if highlights %}
+				<div class="chips">
+					{% for h in highlights %}<span class="chip">{{ h }}</span>{% endfor %}
+				</div>
+			{% endif %}
+		</div>
+	{% endif %}
+{% endblock %}

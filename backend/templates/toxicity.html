@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Toxic / Impersonation Comment Detection</h2>
+	<form method="post" class="panel">
+		<textarea name="text" rows="5" placeholder="Enter comment to analyze">{{ text or '' }}</textarea>
+		<button type="submit">Analyze</button>
+	</form>
+	{% if level %}
+		<div class="result">
+			<span class="badge {% if color %}{{ color }}{% endif %}">{{ level }}</span>
+			<span class="muted">hits: {{ hits }}</span>
+			{% if flagged %}
+				<div class="chips">{% for f in flagged %}<span class="chip">{{ f }}</span>{% endfor %}</div>
+			{% endif %}
+		</div>
+	{% endif %}
+{% endblock %}

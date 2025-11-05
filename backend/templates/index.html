@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+	<section class="hero">
+		<h1>DeepGuard</h1>
+		<p class="muted">Spot deepfakes, phishing, risky URLs, clickbait, suspicious image metadata, and toxic messages — all locally.</p>
+		<a class="btn" href="{{ url_for('guide') }}">How it works →</a>
+	</section>
+
+	<h2>Features</h2>
+	<div class="grid">
+		<a class="card" href="{{ url_for('ui_detect') }}"><h3>Deepfake Detector</h3><p>Real vs Fake from your model</p></a>
+		<a class="card" href="{{ url_for('ui_phishing') }}"><h3>Phishing Text</h3><p>Risk by suspicious words</p></a>
+		<a class="card" href="{{ url_for('ui_url') }}"><h3>Spam URL</h3><p>Domain patterns → verdict</p></a>
+		<a class="card" href="{{ url_for('ui_fakenews') }}"><h3>Fake News Flags</h3><p>Trigger words → authenticity</p></a>
+		<a class="card" href="{{ url_for('ui_metadata') }}"><h3>Image Metadata</h3><p>EXIF audit → hints</p></a>
+		<a class="card" href="{{ url_for('ui_toxicity') }}"><h3>Toxicity</h3><p>Flag harmful language</p></a>
+	</div>
+
+	<h2>Why DeepGuard?</h2>
+	<ul class="bullets">
+		<li><strong>Private</strong> — runs on your machine</li>
+		<li><strong>Fast</strong> — lightweight, no heavy downloads</li>
+		<li><strong>Practical</strong> — simple signals that help decisions</li>
+	</ul>
+
+	<h2>Who is it for?</h2>
+	<ul class="bullets">
+		<li>Students verifying media</li>
+		<li>Creators protecting their content</li>
+		<li>Anyone checking links and messages</li>
+	</ul>
+{% endblock %}

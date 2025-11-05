@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Phishing Content Detector</h2>
+	<form method="post" class="panel">
+		<textarea name="text" rows="6" placeholder="Paste suspicious email or message" required>{{ text or '' }}</textarea>
+		<button type="submit">Scan</button>
+	</form>
+	{% if verdict %}
+		<div class="result">
+			<span class="badge {{ color }}">{{ verdict }}</span>
+			<span class="muted">hits: {{ hits }}</span>
+		</div>
+	{% endif %}
+{% endblock %}

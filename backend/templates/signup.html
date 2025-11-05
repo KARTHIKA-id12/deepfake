@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Sign up</h2>
+	<form method="post" class="panel auth">
+		<input type="text" name="username" placeholder="Username" required />
+		<input type="password" name="password" placeholder="Password" required />
+		<button type="submit">Create account</button>
+	</form>
+	{% if error %}<div class="badge red">{{ error }}</div>{% endif %}
+	<p class="muted">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+{% endblock %}

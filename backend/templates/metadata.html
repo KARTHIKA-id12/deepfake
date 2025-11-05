@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+	<h2>Image Metadata Check</h2>
+	<form method="post" enctype="multipart/form-data" class="panel">
+		<input type="file" name="file" accept="image/*" required />
+		<button type="submit">Analyze</button>
+	</form>
+	{% if verdict %}
+		<div class="result">
+			<span class="badge purple">{{ verdict }}</span>
+			{% if notes %}
+				<div class="chips">{% for n in notes %}<span class="chip">{{ n }}</span>{% endfor %}</div>
+			{% endif %}
+			{% if meta %}
+				<ul class="list">
+					<li>EXIF: {{ 'Yes' if meta.has_exif else 'No' }}</li>
+					<li>Camera: {{ meta.camera_model or '—' }}</li>
+					<li>Date: {{ meta.datetime or '—' }}</li>
+					<li>GPS: {{ 'Yes' if meta.gps else 'No' }}</li>
+				</ul>
+			{% endif %}
+		</div>
+	{% endif %}
+{% endblock %}
